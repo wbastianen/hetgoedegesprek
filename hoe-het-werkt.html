@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoe het werkt — Het Goede Gesprek</title>
+<meta name="description" content="Voorbereiden, vastleggen, delen, leren. Het Goede Gesprek faciliteert de hele levenscyclus van het cliëntgesprek.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.page-hero {
+  padding: var(--s9) 0 var(--s8);
+  text-align: center;
+  background: linear-gradient(180deg, var(--green-50) 0%, var(--cream) 100%);
+  border-bottom: 1px solid var(--ink-200);
+}
+.page-hero h1 {
+  font-size: var(--fs-5xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: var(--s5);
+  color: var(--ink-900);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.page-hero p {
+  font-size: var(--fs-xl);
+  color: var(--ink-500);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+@media(max-width:768px){.page-hero h1{font-size:var(--fs-4xl)}}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s5);
+}
+.flow-card {
+  background: var(--white);
+  padding: var(--s6);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--ink-200);
+  position: relative;
+  text-align: center;
+}
+.flow-num {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  background: var(--terra-600);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  border: 4px solid var(--cream);
+}
+.flow-card h3 {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--ink-900);
+  margin: var(--s5) 0 var(--s2);
+}
+.flow-card p {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+  line-height: 1.6;
+}
+@media(max-width:900px){.flow-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow-grid{grid-template-columns:1fr}}
+
+.feature-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s9);
+  align-items: center;
+  padding: var(--s8) 0;
+  border-bottom: 1px solid var(--ink-200);
+}
+.feature-block:last-child { border-bottom: none; }
+.feature-block:nth-child(even) .feature-image { order: -1; }
+.feature-image {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 3;
+}
+.feature-image img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.feature-block h3 {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s4);
+  color: var(--ink-900);
+  line-height: 1.2;
+}
+.feature-body { font-size: var(--fs-base); color: var(--ink-500); line-height: 1.7; margin-bottom: var(--s6); }
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: var(--s4); }
+.feature-list li {
+  padding-left: var(--s5);
+  position: relative;
+  font-size: var(--fs-sm);
+  color: var(--ink-700);
+  line-height: 1.7;
+}
+.feature-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 11px;
+  width: 8px; height: 8px;
+  background: var(--terra-600);
+  border-radius: 50%;
+}
+.feature-list strong {
+  display: block;
+  color: var(--ink-900);
+  margin-bottom: 2px;
+}
+@media(max-width:900px){
+  .feature-block{grid-template-columns:1fr;gap:var(--s6);padding:var(--s7) 0}
+  .feature-block:nth-child(even) .feature-image{order:0}
+  .feature-block h3{font-size:var(--fs-2xl)}
+}
+
+.recipient-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s4);
+  margin: var(--s5) 0;
+}
+.recipient-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--terra-600);
+}
+.recipient-pill strong {
+  display: block;
+  color: var(--ink-900);
+  font-size: var(--fs-sm);
+  margin-bottom: 2px;
+}
+.recipient-pill span {
+  font-size: var(--fs-xs);
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+@media(max-width:600px){.recipient-grid{grid-template-columns:1fr}}
+
+.security-block {
+  background: var(--green-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--s9);
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--s8);
+  align-items: center;
+}
+.security-block h2 {
+  color: var(--white);
+  font-size: var(--fs-3xl);
+  margin-bottom: var(--s4);
+  line-height: 1.2;
+}
+.security-block p {
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s4);
+}
+.cert-item {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: var(--s4) var(--s5);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-size: var(--fs-sm);
+  color: var(--green-100);
+}
+.cert-item .check-circle {
+  width: 28px; height: 28px;
+  background: var(--terra-600);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cert-item .check-circle svg { width: 14px; height: 14px; color: white; stroke-width: 3; }
+@media(max-width:900px){
+  .security-block{grid-template-columns:1fr;padding:var(--s7);gap:var(--s6)}
+  .cert-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="logo">Het Goede Gesprek</a>
+      <ul class="nav-links">
+        <li><a href="hoe-het-werkt.html" class="nav-link active">Hoe het werkt</a></li>
+        <li><a href="voor-wijkteams.html" class="nav-link">Voor wijkteams</a></li>
+        <li><a href="demo.html" class="nav-link">Demo aanvragen</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="demo.html" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Plan een demo
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Alles rondom het gesprek.<br>Op één plek.</h1>
+    <p>Voorbereiden, vastleggen, delen, leren. Het Goede Gesprek faciliteert de hele levenscyclus van het cliëntgesprek — zodat jij je kunt richten op de mens tegenover je.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Zo werkt het in de praktijk</span>
+      <h2 class="section-title">De dagelijkse flow</h2>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-num">1</div>
+        <h3>Bereid je voor</h3>
+        <p>Heb je een lastig gesprek? Oefen het met een AI-cliënt die realistisch reageert. Ontvang feedback voordat je de deur uit gaat.</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">2</div>
+        <h3>Leg het vast</h3>
+        <p>Live meeluisteren, WhatsApp doorsturen, of een voice-notitie achteraf. Jij kiest wat past bij het moment.</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">3</div>
+        <h3>Iedereen op de hoogte</h3>
+        <p>Het platform genereert automatisch samenvattingen op maat voor elke betrokken collega. Zonder extra werk.</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">4</div>
+        <h3>Leer en verbeter</h3>
+        <p>Ontvang feedback op je gesprekstechnieken op basis van wat er daadwerkelijk is gezegd. Groei zichtbaar over tijd.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream bg-section-divider">
+  <div class="container">
+    <div class="feature-block">
+      <div>
+        <span class="split-eyebrow">Vastleggen</span>
+        <h3>Drie manieren om vast te leggen. Omdat niet elk gesprek zich leent voor een opname.</h3>
+        <p class="feature-body">Het platform begrijpt dat een keukentafelgesprek bij een kwetsbaar gezin iets anders vraagt dan een telefonisch consult met een collega. Daarom drie opties.</p>
+        <ul class="feature-list">
+          <li><strong>Live transcriptie</strong>AI luistert mee in real-time. Nederlandse spraakherkenning inclusief spreektaal, dialect en vakjargon. Automatische sprekerherkenning.</li>
+          <li><strong>WhatsApp-integratie</strong>Stuur een gesprek door naar het platform. AI destilleert de essentie en voegt het toe aan het cliëntprofiel.</li>
+          <li><strong>Voice-notitie achteraf</strong>Na het huisbezoek spreek je in wat er besproken is. AI maakt er een gestructureerd verslag van. Werkt ook offline.</li>
+        </ul>
+      </div>
+      <div class="feature-image">
+        <img src="images/capture.jpg" alt="Wijkprofessional in gesprek">
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div>
+        <span class="split-eyebrow">Slim delen</span>
+        <h3>Elke collega krijgt automatisch wat relevant is. Vanuit hetzelfde gesprek.</h3>
+        <p class="feature-body">Dit is wat menselijk onmogelijk is. De huisarts vindt andere dingen relevant dan de schuldhulpverlener dan de teamleider. Het Goede Gesprek lost dit op vanuit één transcript, volledig automatisch.</p>
+        <div class="recipient-grid">
+          <div class="recipient-pill">
+            <div><strong>→ Huisarts</strong><span>Medisch-relevante signalen (slaap, middelengebruik, medicatie)</span></div>
+          </div>
+          <div class="recipient-pill">
+            <div><strong>→ Schuldhulpverlener</strong><span>Financiële context (schulden, deurwaarder, inkomen)</span></div>
+          </div>
+          <div class="recipient-pill">
+            <div><strong>→ GGD</strong><span>Zorgsignalen en leefomstandigheden</span></div>
+          </div>
+          <div class="recipient-pill">
+            <div><strong>→ Teamleider</strong><span>Voortgangsupdate en caseload-status</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-image">
+        <img src="images/sharing.jpg" alt="Samenvatting genereren">
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div>
+        <span class="split-eyebrow">Samenwerken</span>
+        <h3>Eén gedeelde tijdlijn per cliënt. In plaats van tien losse WhatsApp-groepjes.</h3>
+        <p class="feature-body">Alle communicatie en contactmomenten rondom een cliënt — van jou, van collega's, van ketenpartners — chronologisch en doorzoekbaar op één plek. Geen context meer die verloren gaat.</p>
+        <ul class="feature-list">
+          <li><strong>Cliënt-tijdlijn</strong>Alle contactmomenten van alle betrokkenen, doorzoekbaar.</li>
+          <li><strong>Gedeelde afspraken</strong>Actiepunten zichtbaar voor iedereen die betrokken is.</li>
+          <li><strong>AVG-compliant</strong>Geen gevoelige cliëntdata meer via WhatsApp.</li>
+        </ul>
+      </div>
+      <div class="feature-image">
+        <img src="images/collaboration.jpg" alt="Team in samenwerking">
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div>
+        <span class="split-eyebrow">Voorbereiden en leren</span>
+        <h3>Oefen het gesprek vooraf. Leer van elk echt gesprek.</h3>
+        <p class="feature-body">AI-agents zijn getraind op gesprekstechnieken. Ze spelen de cliënt: met weerstand, ontkenning, boosheid, vermijding. Niet braaf en meewerkend, maar realistisch en onvoorspelbaar.</p>
+        <ul class="feature-list">
+          <li><strong>Realistische scenario's</strong>Schulden, verslaving, huiselijk geweld, motivatie, uithuisplaatsing.</li>
+          <li><strong>Feedback op echte gesprekken</strong>Op basis van het daadwerkelijke transcript — niet wat je denkt dat je gezegd hebt.</li>
+          <li><strong>Inzet</strong>Onboarding, intervisie, persoonlijke ontwikkeling, voorbereiding op moeilijke gesprekken.</li>
+        </ul>
+      </div>
+      <div class="feature-image">
+        <img src="images/practice.jpg" alt="Oefenen met AI">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="security-block">
+      <div>
+        <span class="split-eyebrow" style="background:rgba(255,255,255,0.1);color:var(--terra-500)">Beveiliging & Privacy</span>
+        <h2>Veiliger dan WhatsApp. Gecertificeerd als zorgdata.</h2>
+        <p>Het Goede Gesprek is gebouwd met privacy-by-design voor het sociaal domein. Audio wordt na verwerking automatisch verwijderd. Oefengesprekken worden niet opgeslagen tenzij je dat expliciet wilt.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          ISO 27001 gecertificeerd
+        </div>
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          AVG-compliant met DPA
+        </div>
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          EU-only data hosting
+        </div>
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          End-to-end encryptie
+        </div>
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Per-ontvanger rechten
+        </div>
+        <div class="cert-item">
+          <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Remote wipe, 2FA, audit
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band section">
+  <div class="container">
+    <h2>Zelf ervaren hoe alles samenkomt?</h2>
+    <p>In 30 minuten laten we de hele flow zien — van voorbereiding tot verslag tot samenwerking.</p>
+    <div class="hero-actions" style="margin-bottom:0">
+      <a href="demo.html" class="btn btn-primary btn-large">
+        Plan een demo
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="voor-wijkteams.html" class="btn btn-secondary btn-large">Voor wijkteams</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Het Goede Gesprek</a>
+        <p>Het platform waar alles rondom het cliëntgesprek samenkomt. Een product van Stijlbreuk.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="hoe-het-werkt.html">Hoe het werkt</a></li>
+          <li><a href="voor-wijkteams.html">Voor wijkteams</a></li>
+          <li><a href="#">Beveiliging</a></li>
+          <li><a href="#">Integraties</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organisatie</h4>
+        <ul>
+          <li><a href="#">Over ons</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Juridisch</h4>
+        <ul>
+          <li><a href="#">Privacybeleid</a></li>
+          <li><a href="#">Verwerkersovereenkomst</a></li>
+          <li><a href="#">Voorwaarden</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Stijlbreuk B.V. — Tilburg</span>
+      <span>ISO 27001 gecertificeerd · AVG-compliant · EU hosting</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

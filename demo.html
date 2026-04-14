@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan een demo — Het Goede Gesprek</title>
+<meta name="description" content="In 30 minuten laten we de hele flow zien: een gesprek vastleggen, automatische samenvattingen, en een oefensessie met de AI-cliënt.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.demo-form-side h1 {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--s4);
+  color: var(--ink-900);
+  line-height: 1.15;
+}
+.demo-form-side .lead {
+  font-size: var(--fs-base);
+  color: var(--ink-500);
+  line-height: 1.7;
+  margin-bottom: var(--s7);
+}
+.trust-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin-bottom: var(--s7);
+}
+.trust-item {
+  display: flex;
+  gap: var(--s4);
+  align-items: flex-start;
+}
+.trust-icon {
+  width: 40px; height: 40px;
+  background: var(--white);
+  border: 1px solid var(--green-100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--green-800);
+}
+.trust-icon svg { width: 18px; height: 18px; }
+.trust-text strong {
+  display: block;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-bottom: var(--s1);
+}
+.trust-text span {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+  line-height: 1.6;
+}
+.trust-testimonial {
+  background: var(--white);
+  border: 1px solid var(--ink-200);
+  border-radius: var(--radius-lg);
+  padding: var(--s6);
+  margin-bottom: var(--s7);
+}
+.trust-testimonial blockquote {
+  font-size: var(--fs-sm);
+  color: var(--ink-700);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: var(--s4);
+}
+.trust-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--ink-200);
+}
+.trust-testimonial-author img {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.trust-testimonial-author .name { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-900); }
+.trust-testimonial-author .role { font-size: var(--fs-xs); color: var(--ink-500); }
+
+.trust-section h4 {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-500);
+  margin-bottom: var(--s4);
+}
+.logo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-bottom: var(--s7);
+}
+.logo-pill {
+  background: var(--white);
+  border: 1px solid var(--ink-200);
+  border-radius: var(--radius-md);
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+.cert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+}
+.cert-row span {
+  font-size: var(--fs-xs);
+  color: var(--ink-500);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 500;
+}
+.cert-row svg {
+  width: 14px; height: 14px;
+  color: var(--green-700);
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="logo">Het Goede Gesprek</a>
+      <ul class="nav-links">
+        <li><a href="hoe-het-werkt.html" class="nav-link">Hoe het werkt</a></li>
+        <li><a href="voor-wijkteams.html" class="nav-link">Voor wijkteams</a></li>
+        <li><a href="demo.html" class="nav-link active">Demo aanvragen</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="demo-layout">
+  <div class="demo-form-side">
+    <h1>Zie het in actie.</h1>
+    <p class="lead">In 30 minuten laten we de hele flow zien: een gesprek vastleggen, automatische samenvattingen voor het netwerk, en een oefensessie met de AI-cliënt. Geen slides. Geen verkooppraatje. Gewoon het platform.</p>
+
+    <form id="demoForm" onsubmit="return submitDemo(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Voornaam <span class="form-required">*</span></label>
+          <input type="text" name="voornaam" class="form-input" placeholder="Bijv. Marieke" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Achternaam <span class="form-required">*</span></label>
+          <input type="text" name="achternaam" class="form-input" placeholder="Bijv. De Vries" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Werk e-mail <span class="form-required">*</span></label>
+        <input type="email" name="email" class="form-input" placeholder="marieke@wijkteam-tilburg.nl" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organisatie <span class="form-required">*</span></label>
+        <input type="text" name="organisatie" class="form-input" placeholder="Bijv. WijEindhoven, LST Breda" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jouw rol</label>
+        <select name="rol" class="form-select">
+          <option value="">Selecteer...</option>
+          <option>Sociaal werker / wijkcoach</option>
+          <option>Teamleider</option>
+          <option>Manager / beleidsadviseur</option>
+          <option>Anders</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hoeveel uur per week ben je kwijt aan verslagen en afstemming?</label>
+        <select name="uren" class="form-select">
+          <option value="">Selecteer...</option>
+          <option>Minder dan 5 uur</option>
+          <option>5–10 uur</option>
+          <option>10–15 uur</option>
+          <option>Meer dan 15 uur</option>
+          <option>Geen idee, maar te veel</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-large" style="width:100%;justify-content:center">
+        Plan mijn demo
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <p class="form-hint">We reageren binnen 24 uur. Geen spam, geen verplichtingen.</p>
+    </form>
+  </div>
+
+  <div class="demo-trust-side">
+    <h3 style="font-size:var(--fs-xl);font-weight:700;color:var(--ink-900);margin-bottom:var(--s6)">Wat je kunt verwachten</h3>
+
+    <ul class="trust-list">
+      <li class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div class="trust-text">
+          <strong>Live demonstratie</strong>
+          <span>We laten het hele platform zien met een echt gesprek. Geen screenshots.</span>
+        </div>
+      </li>
+      <li class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+        </div>
+        <div class="trust-text">
+          <strong>Automatische samenvattingen</strong>
+          <span>Zie hoe het netwerk rondom een cliënt automatisch de juiste informatie krijgt.</span>
+        </div>
+      </li>
+      <li class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="trust-text">
+          <strong>Oefengesprek</strong>
+          <span>We doen samen een oefensessie met de AI-cliënt, zodat je het zelf ervaart.</span>
+        </div>
+      </li>
+      <li class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="trust-text">
+          <strong>Eerlijk advies</strong>
+          <span>Past het niet bij jullie werkwijze? Dan zeggen we dat ook. Geen druk.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="trust-testimonial">
+      <blockquote>"Na de demo was mijn eerste reactie: hoeveel avonden had ik terug gehad als we dit drie jaar geleden hadden gehad?"</blockquote>
+      <div class="trust-testimonial-author">
+        <img src="images/avatar3.jpg" alt="">
+        <div>
+          <div class="name">Anke Willems</div>
+          <div class="role">Teamleider, Wijkteam Heuvelrug</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-section">
+      <h4>Vertrouwd door</h4>
+      <div class="logo-pills">
+        <span class="logo-pill">WijEindhoven</span>
+        <span class="logo-pill">LST Breda</span>
+        <span class="logo-pill">Contour de Twern</span>
+        <span class="logo-pill">R-Newt</span>
+      </div>
+
+      <h4>Beveiliging</h4>
+      <div class="cert-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ISO 27001</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> AVG-compliant</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> EU hosting</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Het Goede Gesprek</a>
+        <p>Het platform waar alles rondom het cliëntgesprek samenkomt. Een product van Stijlbreuk.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="hoe-het-werkt.html">Hoe het werkt</a></li>
+          <li><a href="voor-wijkteams.html">Voor wijkteams</a></li>
+          <li><a href="#">Beveiliging</a></li>
+          <li><a href="#">Integraties</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organisatie</h4>
+        <ul>
+          <li><a href="#">Over ons</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Juridisch</h4>
+        <ul>
+          <li><a href="#">Privacybeleid</a></li>
+          <li><a href="#">Verwerkersovereenkomst</a></li>
+          <li><a href="#">Voorwaarden</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Stijlbreuk B.V. — Tilburg</span>
+      <span>ISO 27001 gecertificeerd · AVG-compliant · EU hosting</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function submitDemo(e) {
+  e.preventDefault();
+  const f = e.target;
+  const data = new FormData(f);
+  const subject = encodeURIComponent('Demo-aanvraag Het Goede Gesprek — ' + data.get('voornaam') + ' ' + data.get('achternaam'));
+  const body = encodeURIComponent(
+    'Naam: ' + data.get('voornaam') + ' ' + data.get('achternaam') + '\n' +
+    'E-mail: ' + data.get('email') + '\n' +
+    'Organisatie: ' + data.get('organisatie') + '\n' +
+    'Rol: ' + (data.get('rol') || 'Niet ingevuld') + '\n' +
+    'Uren per week aan verslagen: ' + (data.get('uren') || 'Niet ingevuld')
+  );
+  // TODO: Vervang door je eigen email
+  window.location.href = 'mailto:hello@stijlbreuk.nl?subject=' + subject + '&body=' + body;
+  return false;
+}
+</script>
+
+</body>
+</html>
